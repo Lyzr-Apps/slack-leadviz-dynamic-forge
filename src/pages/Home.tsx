@@ -447,7 +447,7 @@ export default function Home() {
 
   // Computed data
   const leadsByTier = useMemo(() => {
-    if (!response) return []
+    if (!response || !response.result || !response.result.leads_by_company) return []
 
     const tierCounts: Record<string, number> = {
       'Tier 1: CXO/Director/Founder': 0,
@@ -467,7 +467,7 @@ export default function Home() {
   }, [response])
 
   const filteredCompanies = useMemo(() => {
-    if (!response) return []
+    if (!response || !response.result || !response.result.leads_by_company) return []
 
     return response.result.leads_by_company
       .map(company => ({
