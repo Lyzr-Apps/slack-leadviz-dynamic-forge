@@ -118,7 +118,7 @@ function MetricsBar({ response, leadsByTier }: {
   response: AgentResponse | null
   leadsByTier: { tier: string; count: number }[]
 }) {
-  if (!response) return null
+  if (!response || !response.result || !response.result.leads_by_company) return null
 
   const totalCompanies = response.result.leads_by_company.length
 
@@ -301,7 +301,7 @@ function LeadsModal({
 }
 
 function HeatmapSection({ response }: { response: AgentResponse | null }) {
-  if (!response || response.result.leads_by_company.length === 0) return null
+  if (!response || !response.result || !response.result.leads_by_company || response.result.leads_by_company.length === 0) return null
 
   const allTiers = [
     'Tier 1: CXO/Director/Founder',
