@@ -1,0 +1,53 @@
+{
+  "agent_name": "Lead Processor Agent",
+  "agent_id": "6970efa41d92f5e2dd22abb3",
+  "agent_purpose": "analyzer",
+  "description": "Processes leads from Slack #lead-studio channel, categorizes by company and seniority tier (Tier 1: CXO/Director/Founder, Tier 2: VP/Architect, Tier 3: Manager/IC, Tier 4: Entry Level), identifies high-priority leads based on keywords, and provides summary metrics",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "total_leads": "number",
+      "high_priority_count": "number",
+      "leads_by_company": [
+        "any"
+      ],
+      "summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "channel": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "total_leads": 0,
+      "high_priority_count": 0,
+      "leads_by_company": [],
+      "summary": "No messages were processed because the #lead-studio Slack channel could not be found or accessed. Please verify the channel exists and that the integration has permission to view it."
+    },
+    "metadata": {
+      "agent_name": "Lead Processor Agent",
+      "timestamp": "2024-06-10T03:25:16.000Z",
+      "channel": "lead-studio"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-21T15:26:14.866454",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "total_leads": 0,
+      "high_priority_count": 0,
+      "leads_by_company": [],
+      "summary": "No messages were processed because the #lead-studio Slack channel could not be found or accessed. Please verify the channel exists and that the integration has permission to view it."
+    },
+    "metadata": {
+      "agent_name": "Lead Processor Agent",
+      "timestamp": "2024-06-10T03:25:16.000Z",
+      "channel": "lead-studio"
+    }
+  }
+}

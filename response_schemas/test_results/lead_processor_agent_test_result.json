@@ -1,0 +1,62 @@
+{
+  "agent_name": "Lead Processor Agent",
+  "agent_id": "6970efa41d92f5e2dd22abb3",
+  "test_message": "Analyze these leads from #lead-studio: 1) John Smith, CTO at TechCorp, interested in enterprise solution - timestamp: 2026-01-20T10:30:00Z. 2) Sarah Johnson, VP Engineering at DataSystems, looking for API integration - timestamp: 2026-01-20T11:45:00Z. 3) Mike Chen, Senior Developer at TechCorp, wants to schedule demo - timestamp: 2026-01-20T14:20:00Z",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-21T15:25:46.081832",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "total_leads": 3,
+      "high_priority_count": 0,
+      "leads_by_company": [
+        {
+          "company_name": "TechCorp",
+          "leads": [
+            {
+              "person_name": "John Smith",
+              "designation": "CTO",
+              "seniority_tier": "Tier 1: CXO/Director/Founder",
+              "is_high_priority": false,
+              "priority_keywords": [],
+              "message_text": "John Smith, CTO at TechCorp, interested in enterprise solution",
+              "timestamp": "2026-01-20T10:30:00Z"
+            },
+            {
+              "person_name": "Mike Chen",
+              "designation": "Senior Developer",
+              "seniority_tier": "Tier 3: Manager/IC",
+              "is_high_priority": false,
+              "priority_keywords": [],
+              "message_text": "Mike Chen, Senior Developer at TechCorp, wants to schedule demo",
+              "timestamp": "2026-01-20T14:20:00Z"
+            }
+          ]
+        },
+        {
+          "company_name": "DataSystems",
+          "leads": [
+            {
+              "person_name": "Sarah Johnson",
+              "designation": "VP Engineering",
+              "seniority_tier": "Tier 2: VP/Architect",
+              "is_high_priority": false,
+              "priority_keywords": [],
+              "message_text": "Sarah Johnson, VP Engineering at DataSystems, looking for API integration",
+              "timestamp": "2026-01-20T11:45:00Z"
+            }
+          ]
+        }
+      ],
+      "summary": "Processed 3 leads from #lead-studio: 2 from TechCorp (CTO and Senior Developer), 1 from DataSystems (VP Engineering). No high-priority keywords detected in these messages."
+    },
+    "metadata": {
+      "agent_name": "Lead Processor Agent",
+      "timestamp": "2026-01-20T15:00:00Z",
+      "channel": "lead-studio"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"total_leads\": 3,\n    \"high_priority_count\": 0,\n    \"leads_by_company\": [\n      {\n        \"company_name\": \"TechCorp\",\n        \"leads\": [\n          {\n            \"person_name\": \"John Smith\",\n            \"designation\": \"CTO\",\n            \"seniority_tier\": \"Tier 1: CXO/Director/Founder\",\n            \"is_high_priority\": false,\n            \"priority_keywords\": [],\n            \"message_text\": \"John Smith, CTO at TechCorp, interested in enterprise solution\",\n            \"timestamp\": \"2026-01-20T10:30:00Z\"\n          },\n          {\n            \"person_name\": \"Mike Chen\",\n            \"designation\": \"Senior Developer\",\n            \"seniority_tier\": \"Tier 3: Manager/IC\",\n            \"is_high_priority\": false,\n            \"priority_keywords\": [],\n            \"message_text\": \"Mike Chen, Senior Developer at TechCorp, wants to schedule demo\",\n            \"timestamp\": \"2026-01-20T14:20:00Z\"\n          }\n        ]\n      },\n      {\n        \"company_name\": \"DataSystems\",\n        \"leads\": [\n          {\n            \"person_name\": \"Sarah Johnson\",\n            \"designation\": \"VP Engineering\",\n            \"seniority_tier\": \"Tier 2: VP/Architect\",\n            \"is_high_priority\": false,\n            \"priority_keywords\": [],\n            \"message_text\": \"Sarah Johnson, VP Engineering at DataSystems, looking for API integration\",\n            \"timestamp\": \"2026-01-20T11:45:00Z\"\n          }\n        ]\n      }\n    ],\n    \"summary\": \"Processed 3 leads from #lead-studio: 2 from TechCorp (CTO and Senior Developer), 1 from DataSystems (VP Engineering). No high-priority keywords detected in these messages.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Lead Processor Agent\",\n    \"timestamp\": \"2026-01-20T15:00:00Z\",\n    \"channel\": \"lead-studio\"\n  }\n}"
+}

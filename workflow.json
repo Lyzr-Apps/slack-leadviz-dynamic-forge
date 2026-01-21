@@ -1,0 +1,59 @@
+{
+  "workflow_name": "Lead Processor Workflow",
+  "workflow_type": "single_agent",
+  "created_at": "2026-01-21T00:00:00Z",
+  "nodes": [
+    {
+      "id": "user_trigger",
+      "type": "Input",
+      "label": "Sync Leads Button",
+      "nodeCategory": "input",
+      "position": { "x": 100, "y": 200 }
+    },
+    {
+      "id": "lead_processor_agent",
+      "type": "Agent",
+      "label": "Lead Processor Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6970efa41d92f5e2dd22abb3",
+      "position": { "x": 400, "y": 200 }
+    },
+    {
+      "id": "lead_output",
+      "type": "Output",
+      "label": "Structured Lead Data",
+      "nodeCategory": "end",
+      "position": { "x": 700, "y": 200 }
+    }
+  ],
+  "edges": [
+    {
+      "source": "user_trigger",
+      "target": "lead_processor_agent"
+    },
+    {
+      "source": "lead_processor_agent",
+      "target": "lead_output"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "6970efa41d92f5e2dd22abb3",
+      "agent_name": "Lead Processor Agent",
+      "agent_type": "Single",
+      "description": "Reads messages from #lead-studio Slack channel, identifies high-priority leads based on keywords/tags (hot lead, urgent, priority labels), extracts company name and person's designation, categorizes designation into seniority levels (CXO/Director/Founder, VP/Architect, Manager/IC, Unknown), and returns structured lead data for dashboard visualization",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "slack",
+          "tool_source": "composio",
+          "action_names": ["SLACK_FETCH_CONVERSATION_HISTORY"]
+        }
+      ],
+      "response_schema_file": "response_schemas/lead_processor_agent_response.json"
+    }
+  ]
+}
